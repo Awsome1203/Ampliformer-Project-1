@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://drbedlvdecvlg"]
+
+[ext_resource type="Script" uid="uid://bfvtnhgtfecmc" path="res://Script/zombie_old.gd" id="1_gy5m5"]
+[ext_resource type="Texture2D" uid="uid://ijq5wla7w5rq" path="res://Animation/Enemy/Zombie2/frame000000000000.png" id="2_gy5m5"]
+[ext_resource type="Texture2D" uid="uid://ce5418b11y5e3" path="res://Animation/Enemy/Zombie2/frame000000000001.png" id="3_3crjv"]
+[ext_resource type="Script" uid="uid://tohr6rpi75ga" path="res://Script/zombie1.gd" id="3_peue3"]
+[ext_resource type="Texture2D" uid="uid://d2ktcyqfcajbq" path="res://Animation/Enemy/Zombie2/frame000000000002.png" id="4_4khsq"]
+[ext_resource type="Texture2D" uid="uid://bb4dvwnq10lgp" path="res://Animation/Enemy/Zombie2/frame000000000003.png" id="5_obekx"]
+[ext_resource type="Texture2D" uid="uid://buf7a5dhsl7fm" path="res://Animation/Enemy/Zombie2/frame000000000004.png" id="6_5jsga"]
+[ext_resource type="Texture2D" uid="uid://dr81gohos3k02" path="res://Animation/Enemy/Zombie2/frame000000000005.png" id="7_gtmal"]
+[ext_resource type="Texture2D" uid="uid://6imjvo7ftp7r" path="res://Animation/Enemy/Zombie2/frame000000000006.png" id="8_a8a53"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cewd"]
+atlas = ExtResource("2_gy5m5")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t621"]
+atlas = ExtResource("3_3crjv")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqgdj"]
+atlas = ExtResource("4_4khsq")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtamg"]
+atlas = ExtResource("5_obekx")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpiy3"]
+atlas = ExtResource("6_5jsga")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_invot"]
+atlas = ExtResource("7_gtmal")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1frw"]
+atlas = ExtResource("8_a8a53")
+region = Rect2(3, 2, 253, 254)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cewd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t621")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqgdj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtamg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpiy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_invot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1frw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_invot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpiy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtamg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqgdj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t621")
+}],
+"loop": 1,
+"name": &"Walking",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 114.99999
+height = 333.3333
+
+[node name="Zombie" type="Node2D" unique_id=1300279168]
+position = Vector2(0, -33)
+script = ExtResource("1_gy5m5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1400524923]
+position = Vector2(2, -28)
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"Walking"
+frame = 11
+frame_progress = 0.7758985
+
+[node name="Area2D" type="Area2D" parent="." unique_id=207481114]
+script = ExtResource("3_peue3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1886224318]
+position = Vector2(8, -3)
+scale = Vector2(0.6, 0.6)
+shape = SubResource("CapsuleShape2D_1vivr")
+
+[node name="Timer" type="Timer" parent="Area2D" unique_id=1114298467]
+
+[node name="Left" type="RayCast2D" parent="." unique_id=1782748854]
+target_position = Vector2(-52, 0)
+
+[node name="Right" type="RayCast2D" parent="." unique_id=914413652]
+target_position = Vector2(64, 0)
+
+[node name="Bottom" type="RayCast2D" parent="." unique_id=75247255]
+target_position = Vector2(0, 111)
+
+[connection signal="body_shape_entered" from="Area2D" to="Area2D" method="_on_body_shape_entered"]
+[connection signal="timeout" from="Area2D/Timer" to="Area2D" method="_on_timer_timeout"]

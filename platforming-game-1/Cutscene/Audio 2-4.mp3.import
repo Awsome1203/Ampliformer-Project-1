@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://6181kfsjiwbo"
+path="res://.godot/imported/Audio 2-4.mp3-d1ed77033690c3ec9e2d4b489ef71e1e.mp3str"
+
+[deps]
+
+source_file="res://Cutscene/Audio 2-4.mp3"
+dest_files=["res://.godot/imported/Audio 2-4.mp3-d1ed77033690c3ec9e2d4b489ef71e1e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
