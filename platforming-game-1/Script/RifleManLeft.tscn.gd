@@ -1,13 +1,15 @@
 extends Node2D
 
-var direction = true
+var direction: bool = true
 var bullet1 = preload("res://Scene/Other/Bullet.tscn")
-var repeated = false
-var times = 0
+var repeated: bool = false
+var times: int = 0
+var pause: bool = false
 @onready var oof = $Area2D/Refresh
 # Revolver sound effect by freesound_community
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pause = true
 	times = 4
 	$Timer.start()
 	$AnimatedSprite2D.play("idle")
@@ -22,23 +24,24 @@ func _process(delta: float) -> void:
 
 
 func _on_timer_timeout() -> void:
-	if times <= 3:
-		var shoot1 = bullet1.instantiate()
-		shoot1.global_position = Vector2(global_position.x, global_position.y)
-		if direction == false:
-			shoot1.direction = false
+	if pause == false:
+		if times <= 3:
+			var shoot1 = bullet1.instantiate()
+			shoot1.global_position = Vector2(global_position.x, global_position.y)
+			if direction == false:
+				shoot1.direction = false
+			else:
+				shoot1.direction = true
+			shoot1.top_level = true
+			add_child(shoot1)
+			$AudioStreamPlayer2D.play()
+			$AnimatedSprite2D.play("Shoot")
+			times += 1
+		elif times <= 20:
+			$AnimatedSprite2D.play("idle")
+			times += 1
 		else:
-			shoot1.direction = true
-		shoot1.top_level = true
-		add_child(shoot1)
-		$AudioStreamPlayer2D.play()
-		$AnimatedSprite2D.play("Shoot")
-		times += 1
-	elif times <= 20:
-		$AnimatedSprite2D.play("idle")
-		times += 1
-	else:
-		times = 0
+			times = 0
 	pass # Replace with function body.
 
 
@@ -62,4 +65,14 @@ func _on_refresh_timeout() -> void:
 
 
 func _on_timer_2_timeout() -> void:
+	pass # Replace with function body.
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
+	pause = false
+	pass # Replace with function body.
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	pause = true
 	pass # Replace with function body.

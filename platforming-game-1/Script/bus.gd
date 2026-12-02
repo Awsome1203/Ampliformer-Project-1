@@ -1,7 +1,7 @@
 extends Sprite2D
 
-var count = 0
-var exponential = 0
+var count: int = 0
+var exponential: float = 0.0
 # Bus Sound Effect by freesound_community
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if count >= 400:
 		queue_free()
 	elif count >= 100:

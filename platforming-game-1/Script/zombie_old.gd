@@ -10,11 +10,12 @@ var direction = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	set_physics_process(false)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if !bottom1.is_colliding():
 		if direction == 1:
 			direction = -1
@@ -32,3 +33,13 @@ func _process(delta: float) -> void:
 	position.x += speed * delta * direction
 	body1.play("Walking")
 	pass
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
+	set_physics_process(true)
+	pass # Replace with function body.
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	set_physics_process(false)
+	pass # Replace with function body.
