@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0o38a4ypx3da"
+path="res://.godot/imported/Arid with Tumbleweed.mp3-5429d5b594021ccf28070b5a17a4c008.mp3str"
+
+[deps]
+
+source_file="res://Arid with Tumbleweed.mp3"
+dest_files=["res://.godot/imported/Arid with Tumbleweed.mp3-5429d5b594021ccf28070b5a17a4c008.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

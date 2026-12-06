@@ -1323,16 +1323,19 @@ wait_time = 0.08
 stream = ExtResource("7_71a23")
 autoplay = true
 max_distance = 1000.0
+bus = &"Sound"
 parameters/looping = true
 
 [node name="Attack2" type="AudioStreamPlayer2D" parent="Boss" unique_id=1469296221]
 stream = ExtResource("8_6pixc")
 volume_db = -4.0
 max_distance = 1000.0
+bus = &"Sound"
 parameters/looping = true
 
 [node name="Metal" type="AudioStreamPlayer2D" parent="Boss" unique_id=136624230]
 stream = ExtResource("9_6pixc")
+bus = &"Sound"
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=144651129]
 layer = -1
@@ -1434,8 +1437,8 @@ shape = SubResource("WorldBoundaryShape2D_2cgmv")
 [connection signal="timeout" from="Boss/Attack" to="Boss" method="_on_attack_timeout"]
 [connection signal="timeout" from="Camera2D/Cam1" to="Camera2D" method="_on_cam_1_timeout"]
 [connection signal="body_shape_entered" from="TileMapLayer2/Spike2" to="TileMapLayer2/Spike2" method="_on_body_shape_entered"]
-[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@333181" to="TileMapLayer2/@Area2D@333181" method="_on_body_shape_entered"]
-[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@333182" to="TileMapLayer2/@Area2D@333182" method="_on_body_shape_entered"]
-[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@333183" to="TileMapLayer2/@Area2D@333183" method="_on_body_shape_entered"]
-[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@333184" to="TileMapLayer2/@Area2D@333184" method="_on_body_shape_entered"]
-[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@333185" to="TileMapLayer2/@Area2D@333185" method="_on_body_shape_entered"]
+[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@192674" to="TileMapLayer2/@Area2D@192674" method="_on_body_shape_entered"]
+[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@192675" to="TileMapLayer2/@Area2D@192675" method="_on_body_shape_entered"]
+[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@192676" to="TileMapLayer2/@Area2D@192676" method="_on_body_shape_entered"]
+[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@192677" to="TileMapLayer2/@Area2D@192677" method="_on_body_shape_entered"]
+[connection signal="body_shape_entered" from="TileMapLayer2/@Area2D@192678" to="TileMapLayer2/@Area2D@192678" method="_on_body_shape_entered"]

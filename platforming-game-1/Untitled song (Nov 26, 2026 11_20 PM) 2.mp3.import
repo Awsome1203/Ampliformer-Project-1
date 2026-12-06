@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://de00qstq2ydgf"
+path="res://.godot/imported/Untitled song (Nov 26, 2026 11_20 PM) 2.mp3-6d38ae99de3d1e5db1551dccbb2945d0.mp3str"
+
+[deps]
+
+source_file="res://Untitled song (Nov 26, 2026 11_20 PM) 2.mp3"
+dest_files=["res://.godot/imported/Untitled song (Nov 26, 2026 11_20 PM) 2.mp3-6d38ae99de3d1e5db1551dccbb2945d0.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

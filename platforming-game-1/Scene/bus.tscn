@@ -14,4 +14,5 @@ script = ExtResource("2_7xfne")
 stream = ExtResource("3_ys8ms")
 volume_db = 5.0
 autoplay = true
+bus = &"Sound"
 parameters/looping = true

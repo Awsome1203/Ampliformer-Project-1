@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://17h233e2dxma" path="res://Script/button_2.gd" id="5_m2id3"]
 [ext_resource type="Texture2D" uid="uid://d0x4q1w7h1cq0" path="res://Sprites/Picture2.png" id="5_su4y3"]
 [ext_resource type="Texture2D" uid="uid://ddv3b03fbw03b" path="res://Animation/Player/Standup/frame000000000000.png" id="6_m2id3"]
+[ext_resource type="Script" uid="uid://cd0uhsa2d6uqt" path="res://Menu2.gd" id="7_xisss"]
 [ext_resource type="Texture2D" uid="uid://drjk2mdkbed0j" path="res://Animation/Player/Idle/frame000000000001.png" id="8_k1fdc"]
 [ext_resource type="Texture2D" uid="uid://br64c5j7i2pug" path="res://Animation/Player/Idle/frame000000000002.png" id="9_su4y3"]
 [ext_resource type="Texture2D" uid="uid://cu64p1nsu5xsv" path="res://Animation/Player/Idle/frame000000000003.png" id="10_c8pol"]
@@ -894,8 +895,22 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_w0s3i")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ols4q")
 theme_override_styles/hover = SubResource("StyleBoxTexture_c8pol")
-text = "CLICK PLAY!"
+text = "PLAY!"
 script = ExtResource("4_4hy44")
+
+[node name="Button6" type="Button" parent="." unique_id=238773839]
+offset_left = 660.0
+offset_top = 424.0
+offset_right = 1023.0
+offset_bottom = 530.0
+theme = SubResource("Theme_c770m")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_w0s3i")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ols4q")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c8pol")
+text = "SETTING"
+script = ExtResource("7_xisss")
 
 [node name="Button2" type="Button" parent="." unique_id=417858723]
 offset_left = 1100.0
@@ -941,6 +956,7 @@ offset_right = 117.0
 offset_bottom = 651.0
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button6" to="Button6" method="_on_pressed"]
 [connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
 [connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="Button4" to="." method="_on_button_4_pressed"]

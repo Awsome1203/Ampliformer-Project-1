@@ -14,7 +14,7 @@ func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, 
 	if body.name == "Player":
 		var parents = get_parent()
 		if parents:
-			SoundSystem.volume_db = -4
+			SoundSystem.volume_db = -4 + GlobalScript.soundlvl
 			SoundSystem.stream = preload("res://Sound Effects/driken5482-retro-coin-4-236671.mp3")
 			SoundSystem.play()
 			GlobalScript.coin += 1

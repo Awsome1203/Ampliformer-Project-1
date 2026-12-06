@@ -15,7 +15,7 @@ func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, 
 	if body.name == "Player" and Globalhealth.health < Globalhealth.maxhealth:
 		var parents = get_parent()
 		if parents:
-			SoundSystem.volume_db = -2
+			SoundSystem.volume_db = -2 + GlobalScript.soundlvl
 			SoundSystem.stream = preload("res://Sound Effects/Bandage Sound.mp3")
 			Globalhealth.health += 1
 			SoundSystem.play()

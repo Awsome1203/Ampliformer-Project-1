@@ -118,7 +118,7 @@ target_position = Vector2(64, 0)
 target_position = Vector2(0, 111)
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=125931565]
-rect = Rect2(-129, -156, 270, 259)
+rect = Rect2(-494, -275, 1007, 378)
 
 [connection signal="body_shape_entered" from="Area2D" to="Area2D" method="_on_body_shape_entered"]
 [connection signal="timeout" from="Area2D/Timer" to="Area2D" method="_on_timer_timeout"]

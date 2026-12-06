@@ -11,10 +11,11 @@ func _ready() -> void:
 	#ThemeSoundtrack.stream = preload("res://Cutscene/Introduction (1).mp3")
 	#ThemeSoundtrack.volume_db = -4
 	#ThemeSoundtrack.play()
-	$Audio1.volume_db = 0
-	$Audio2.volume_db = 0
-	$Audio3.volume_db = 0
-	$Audio4.volume_db = 0
+	$Audio1.volume_db = 0 + GlobalScript.soundlvl
+	$Audio2.volume_db = 0 + GlobalScript.soundlvl
+	$Audio3.volume_db = 0 + GlobalScript.soundlvl
+	$Audio4.volume_db = 0 + GlobalScript.soundlvl
+	$Vocal.volume_db = 0 + GlobalScript.soundlvl
 	$Sprite2D.texture = preload("res://Cutscene/Ending/Slide1.JPG")
 	pass # Replace with function body.
 
@@ -55,7 +56,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 5
 			$Timer.start()
 			$Vocal.stop()
-			$Vocal.volume_db = 12
+			$Vocal.volume_db = 12 + GlobalScript.soundlvl
 			$Vocal.stream = preload("res://Cutscene/Audio 1-4.mp3")
 			$Vocal.play()
 			$Sprite2D.texture = preload("res://Cutscene/Ending/Slide5.JPG")
@@ -64,7 +65,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 5
 			$Timer.start()
 			$Vocal.stop()
-			$Vocal.volume_db = 8
+			$Vocal.volume_db = 8 + GlobalScript.soundlvl
 			$Vocal.stream = preload("res://Cutscene/Audio 2-2.mp3")
 			$Vocal.play()
 			$Sprite2D.texture = preload("res://Cutscene/Ending/Slide6.JPG")
@@ -73,7 +74,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 5
 			$Timer.start()
 			$Vocal.stop()
-			$Vocal.volume_db = 12
+			$Vocal.volume_db = 12 + GlobalScript.soundlvl
 			$Vocal.stream = preload("res://Cutscene/Audio 3-2.mp3")
 			$Vocal.play()
 			$Sprite2D.texture = preload("res://Cutscene/Ending/Slide5.JPG")
@@ -82,7 +83,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 4
 			$Timer.start()
 			$Vocal.stop()
-			$Vocal.volume_db = 8
+			$Vocal.volume_db = 8 + GlobalScript.soundlvl
 			$Vocal.stream = preload("res://Cutscene/Audio 2-2-2.mp3")
 			$Vocal.play()
 			$Sprite2D.texture = preload("res://Cutscene/Ending/Slide6.JPG")
@@ -110,7 +111,7 @@ func _process(delta: float) -> void:
 		elif frame == 11:
 			$Timer.wait_time = 2.5
 			ThemeSoundtrack.stream = preload("res://Cutscene/Introduction (1).mp3")
-			ThemeSoundtrack.volume_db = -4
+			ThemeSoundtrack.volume_db = -4 + GlobalScript.soundlvl
 			ThemeSoundtrack.play()
 			$Timer.start()
 			$Audio1.stop()
@@ -151,7 +152,7 @@ func _process(delta: float) -> void:
 			ThemeSoundtrack.stop()
 			$Audio1.stream = preload("res://Cutscene/SoundEffects/ezanarini-air-ambience-234180.mp3")
 			
-			$Audio1.volume_db = -4
+			$Audio1.volume_db = -4 + GlobalScript.soundlvl
 			$Audio1.play()
 			$Sprite2D.texture = preload("res://Cutscene/Intro/Slide4.JPG")
 			wait1 = true
@@ -159,7 +160,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 15
 			$Timer.start()
 			$Vocal.stop()
-			$Vocal.volume_db = 4
+			$Vocal.volume_db = 4 + GlobalScript.soundlvl
 			$Vocal.stream = preload("res://Cutscene/Audio 2-3.mp3")
 			$Vocal.play()
 			$Sprite2D.texture = preload("res://Cutscene/Ending/Slide10.JPG")
@@ -174,7 +175,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 7
 			$Timer.start()
 			ThemeSoundtrack.stream = preload("res://Cutscene/Introduction (1).mp3")
-			ThemeSoundtrack.volume_db = -4
+			ThemeSoundtrack.volume_db = -4 + GlobalScript.soundlvl
 			ThemeSoundtrack.play()
 			
 			$Audio1.stop()
@@ -214,7 +215,7 @@ func _process(delta: float) -> void:
 			$Timer.wait_time = 12
 			$Timer.start()
 			$Vocal.stop()
-			$Vocal.volume_db = 4
+			$Vocal.volume_db = 4 + GlobalScript.soundlvl
 			$Vocal.stream = preload("res://Cutscene/Audio 2-4.mp3")
 			$Vocal.play()
 			$Sprite2D.texture = preload("res://Cutscene/Intro/Slide3.JPG")

@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 func damage():
 	randomize()
 	$Metal.pitch_scale = randf_range(0.75, 1.25)
-	$Metal.volume_db = randf_range(-4, 2)
+	$Metal.volume_db = randf_range(-4, 2) + GlobalScript.soundlvl
 	$Metal.play()
 	hp -= 1
 	Globalhealth.bosshp = hp

@@ -60,12 +60,10 @@ func _physics_process(delta: float) -> void:
 			$AnimatedSprite2D.flip_h = true
 	else:
 		if direction == false:
-			print("Move")
 			global_position -= Vector2(5, 0)
 			$CollisionShape2D.disabled = true
 			$Area2D/CollisionShape2D.disabled = true
 		else:
-			print("Move")
 			global_position += Vector2(5, 0)
 			$CollisionShape2D.disabled = true
 			$Area2D/CollisionShape2D.disabled = true

@@ -12,10 +12,11 @@ func _ready() -> void:
 	ThemeSoundtrack.stream = preload("res://Cutscene/Introduction (1).mp3")
 	ThemeSoundtrack.volume_db = -4
 	ThemeSoundtrack.play()
-	$Audio1.volume_db = 0
-	$Audio2.volume_db = 0
-	$Audio3.volume_db = 0
-	$Audio4.volume_db = 0
+	$Audio1.volume_db = 0 + GlobalScript.soundlvl
+	$Audio2.volume_db = 0 + GlobalScript.soundlvl
+	$Audio3.volume_db = 0 + GlobalScript.soundlvl
+	$Audio4.volume_db = 0 + GlobalScript.soundlvl
+	$Vocal.volume_db = 0 + GlobalScript.soundlvl
 	$Sprite2D.texture = preload("res://Cutscene/Intro/Slide2.JPG")
 	pass # Replace with function body.
 
@@ -62,7 +63,7 @@ func _process(delta: float) -> void:
 			ThemeSoundtrack.stop()
 			$Audio1.stream = preload("res://Cutscene/SoundEffects/ezanarini-air-ambience-234180.mp3")
 			
-			$Audio1.volume_db = -4
+			$Audio1.volume_db = -4 + GlobalScript.soundlvl
 			$Audio1.play()
 			$Sprite2D.texture = preload("res://Cutscene/Intro/Slide4.JPG")
 			wait1 = true
@@ -81,7 +82,7 @@ func _process(delta: float) -> void:
 		elif frame == 6:
 			$Sprite2D.texture = preload("res://Cutscene/Intro/Slide6.JPG")
 			$Audio4.stream = preload("res://Cutscene/SoundEffects/freesound_community-table-smash-47690.mp3")
-			$Audio4.volume_db = 10
+			$Audio4.volume_db = 10 + GlobalScript.soundlvl
 			$Timer.wait_time = 0.25
 			$Timer.start()
 			wait1 = true
@@ -205,7 +206,7 @@ func _process(delta: float) -> void:
 			$Audio1.stop()
 			$Audio1.stream = preload("res://Cutscene/SoundEffects/freesound_community-electricity-101990.mp3")
 			
-			$Audio1.volume_db = -6
+			$Audio1.volume_db = -6 + GlobalScript.soundlvl
 			$Audio1.play()
 			$Sprite2D.texture = preload("res://Cutscene/Intro/Slide8.JPG")
 			wait1 = true
@@ -215,7 +216,7 @@ func _process(delta: float) -> void:
 			$Audio1.stop()
 			$Audio1.stream = preload("res://Cutscene/SoundEffects/ezanarini-air-ambience-234180.mp3")
 			
-			$Audio1.volume_db = -4
+			$Audio1.volume_db = -4 + GlobalScript.soundlvl
 			$Audio1.play()
 			$Sprite2D.texture = preload("res://Cutscene/Intro/Slide9.JPG")
 			wait1 = true

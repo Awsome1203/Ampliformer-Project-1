@@ -18,6 +18,7 @@ loop = true
 
 [sub_resource type="SystemFont" id="SystemFont_qbdty"]
 font_names = PackedStringArray("Cascadia Code")
+subpixel_positioning = 0
 
 [sub_resource type="Theme" id="Theme_1vivr"]
 default_font = SubResource("SystemFont_qbdty")
@@ -44,25 +45,30 @@ texture = ExtResource("1_ve40e")
 [node name="Audio1" type="AudioStreamPlayer2D" parent="." unique_id=2031493748]
 stream = SubResource("AudioStreamMP3_1vivr")
 panning_strength = 0.0
+bus = &"Sound"
 parameters/looping = true
 
 [node name="Audio2" type="AudioStreamPlayer2D" parent="." unique_id=1834957152]
 stream = SubResource("AudioStreamMP3_y1u0b")
 panning_strength = 0.0
+bus = &"Sound"
 parameters/looping = true
 
 [node name="Audio3" type="AudioStreamPlayer2D" parent="." unique_id=1128646917]
 stream = SubResource("AudioStreamMP3_kvhkj")
 panning_strength = 0.0
+bus = &"Sound"
 parameters/looping = true
 
 [node name="Audio4" type="AudioStreamPlayer2D" parent="." unique_id=266054100]
 stream = SubResource("AudioStreamMP3_kvhkj")
 panning_strength = 0.0
+bus = &"Sound"
 
 [node name="Vocal" type="AudioStreamPlayer2D" parent="." unique_id=647676397]
 stream = SubResource("AudioStreamMP3_8vrlf")
 panning_strength = 0.0
+bus = &"Sound"
 
 [node name="Button" type="Button" parent="." unique_id=248956589]
 offset_left = 892.0

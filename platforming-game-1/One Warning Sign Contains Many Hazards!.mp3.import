@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ymmah0gvajot"
+path="res://.godot/imported/One Warning Sign Contains Many Hazards!.mp3-2707ed61f369fbc0c94f6efb5fb12665.mp3str"
+
+[deps]
+
+source_file="res://One Warning Sign Contains Many Hazards!.mp3"
+dest_files=["res://.godot/imported/One Warning Sign Contains Many Hazards!.mp3-2707ed61f369fbc0c94f6efb5fb12665.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

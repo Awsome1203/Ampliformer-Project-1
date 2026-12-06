@@ -494,17 +494,20 @@ wait_time = 2.0
 volume_db = -1.0
 max_distance = 1e+16
 panning_strength = 0.0
+bus = &"Sound"
 
 [node name="Footstep" type="AudioStreamPlayer2D" parent="." unique_id=1884544568]
 stream = ExtResource("30_17ddt")
 volume_db = 3.0
 max_distance = 1e+15
 panning_strength = 0.0
+bus = &"Sound"
 parameters/looping = true
 
 [node name="Sound2" type="AudioStreamPlayer2D" parent="." unique_id=1261641924]
 max_distance = 1000000000000.0
 panning_strength = 0.0
+bus = &"Sound"
 
 [node name="Guitar1" type="Timer" parent="." unique_id=2038743117]
 wait_time = 0.5
@@ -513,6 +516,7 @@ wait_time = 0.5
 stream = ExtResource("32_penib")
 volume_db = -4.0
 panning_strength = 0.0
+bus = &"Sound"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Guitar1" to="." method="_on_guitar_1_timeout"]

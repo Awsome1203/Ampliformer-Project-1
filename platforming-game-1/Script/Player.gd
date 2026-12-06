@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -700.0
+const SPEED: float = 300.0
+const JUMP_VELOCITY: float = -700.0
 @onready var animation = $AnimatedSprite2D
 @onready var fell1 = $FellDown
 @onready var ouch1 = $Ouch
@@ -17,6 +17,7 @@ var guitarenabled = false
 var finish1 = false
 var finish2 = false
 var finish3 = false
+var knockback: float = 1
 #Jump and Guitar Sound Effect by freesound_community
 #Damage Sound Effect by u_b32baquv5u
 #Footstep and Fall Sound Effect by Universfield
@@ -31,6 +32,12 @@ var sound2 = preload("res://Scene/Sound.tscn")
 
 func _ready() -> void:
 	falling = false
+	if GlobalScript.easy == false:
+		Globalhealth.maxhealth = 3
+		knockback = 1
+	else:
+		Globalhealth.maxhealth = 12
+		knockback = 0.5
 	Globalhealth.health = Globalhealth.maxhealth # Load Health
 	finish1 = false
 	finish2 = false
@@ -45,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	if !ouch1:
 		if stop == false:
 			Globalhealth.health = 0
-			$Sound2.volume_db = 18
+			$Sound2.volume_db = 18 + GlobalScript.soundlvl
 			$Sound2.stream = preload("res://Sound Effects/Footstep/freesound_community-guitar-93245.mp3")
 			animation.flip_h = false
 			velocity.y = JUMP_VELOCITY
@@ -87,9 +94,9 @@ func _physics_process(delta: float) -> void:
 			sound1.stream = ouchys
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 			if boss == false:
-				velocity.y = JUMP_VELOCITY * 0.5
+				velocity.y = JUMP_VELOCITY * 0.5 * knockback
 			else:
-				velocity.y = JUMP_VELOCITY * 1
+				velocity.y = JUMP_VELOCITY * 1 * knockback
 			animation.play("Ouchy")
 			Globalhealth.health -= 1
 			sound1.play()
@@ -111,7 +118,7 @@ func _physics_process(delta: float) -> void:
 		if stop == true:
 			Globalhealth.health = 0
 		if falling == false:
-			$Sound2.volume_db = 0
+			$Sound2.volume_db = 0 + GlobalScript.soundlvl
 			$Sound2.stream = preload("res://Sound Effects/Footstep/universfield-whistle-slide-down-04-352454.mp3")
 			$Sound2.play()
 			falling = true

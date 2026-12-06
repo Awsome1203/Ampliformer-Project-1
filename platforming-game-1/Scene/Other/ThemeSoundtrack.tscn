@@ -9,5 +9,6 @@ loop = true
 stream = SubResource("AudioStreamMP3_roa1y")
 max_distance = 1e+17
 panning_strength = 0.0
+bus = &"Music"
 parameters/looping = true
 script = ExtResource("2_roa1y")
